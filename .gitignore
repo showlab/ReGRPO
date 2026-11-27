@@ -1,21 +1,41 @@
 # Python
 __pycache__/
 *.py[cod]
+*$py.class
 *.egg-info/
 .eggs/
+.pytest_cache/
 build/
 dist/
 .venv/
 venv/
 
-# Local data, checkpoints, caches
-dataset/
+# Local checkpoints, caches, and databases
 checkpoints/
 .cache/
 *.db
 
-# RoT generation checkpoint / secrets
+# Downloaded / generated datasets (keep samples/ and tests/fixtures/ tracked)
+dataset/*.json
+dataset/*.jsonl
+dataset/*.zip
+dataset/.rot_ckpt.jsonl
 .rot_ckpt.jsonl
+data/
+
+# Third-party multimodal image pools
+sam/
+coco/
+llava/
+chartqa/
+share_textvqa/
+textvqa/
+cocoqa/
+wikiart/
+web-celebrity/
+web-landmark/
+
+# Secrets
 .env
 
 # OS / editor

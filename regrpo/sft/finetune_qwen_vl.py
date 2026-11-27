@@ -1,5 +1,5 @@
-# ReGRPO: Reflection-Augmented Group Relative Policy Optimization
-# Copyright (c) 2026 Binjie Zhang @ Show Lab
+# ReGRPO: Reflection-Augmented Policy Optimization for Tool-Using Agents
+# Copyright (c) 2026 Binjie Zhang (Show Lab, National University of Singapore)
 # Licensed under the MIT License.
 # This code references MAT-Agent (https://mat-agent.github.io/).
 """RoT-aware Qwen-VL LoRA SFT.
@@ -20,7 +20,7 @@ import warnings
 from pathlib import Path
 from typing import Any
 
-from regrpo.common.io import read_json
+from regrpo.common.io import read_json, resolve_image_path
 
 IGNORE_TOKEN_ID = -100
 _IMG_TAG_RE = re.compile(r"(?:Picture\s+\d+:\s*)?<img>.*?</img>\s*", re.DOTALL)
@@ -559,7 +559,7 @@ def _qwen2vl_image_message(
     min_pixels: int | None = DEFAULT_IMAGE_MIN_PIXELS,
     max_pixels: int | None = DEFAULT_IMAGE_MAX_PIXELS,
 ) -> dict:
-    item = {"type": "image", "image": path}
+    item = {"type": "image", "image": resolve_image_path(path) or path}
     if min_pixels is not None:
         item["min_pixels"] = int(min_pixels)
     if max_pixels is not None:
@@ -640,17 +640,15 @@ def _usable_image_paths(paths: list[str]) -> list[str]:
     usable = []
     for path in paths:
         if _is_usable_image_source(path):
-            usable.append(path)
+            usable.append(resolve_image_path(path) or path)
     return usable
 
 
 def _is_usable_image_source(path: str) -> bool:
-    if path.startswith(("http://", "https://", "data:")):
-        return True
-    if os.path.exists(path):
+    if resolve_image_path(path) is not None:
         return True
     warnings.warn(
-        "skipping missing local image file in Qwen-VL SFT training: " f"{path}",
+        f"skipping missing or empty local image file in Qwen-VL SFT training: {path}",
         RuntimeWarning,
         stacklevel=3,
     )

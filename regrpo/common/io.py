@@ -1,15 +1,41 @@
-# ReGRPO: Reflection-Augmented Group Relative Policy Optimization
-# Copyright (c) 2026 Binjie Zhang @ Show Lab
+# ReGRPO: Reflection-Augmented Policy Optimization for Tool-Using Agents
+# Copyright (c) 2026 Binjie Zhang (Show Lab, National University of Singapore)
 # Licensed under the MIT License.
 # This code references MAT-Agent (https://mat-agent.github.io/).
-"""Small JSON and JSONL helpers for deterministic data generation."""
+"""Small JSON, JSONL, and image-path helpers for deterministic data handling."""
 
 from __future__ import annotations
 
 import json
+import os
 from collections.abc import Iterator
 from pathlib import Path
 from typing import Any
+
+_TONGAGENT_PREFIX = "data/tongagent/"
+
+
+def resolve_image_path(path: str) -> str | None:
+    """Resolve a local or remote image path, rejecting missing or 0-byte files.
+
+    Remote URLs (``http://``, ``https://``, ``data:``) are returned unchanged.
+    Local paths are checked in order: as given, then with or without the
+    ``data/tongagent/`` prefix, returning the first existing non-empty file.
+    """
+
+    if not path:
+        return None
+    if path.startswith(("http://", "https://", "data:")):
+        return path
+    candidates = [path]
+    if path.startswith(_TONGAGENT_PREFIX):
+        candidates.append(path[len(_TONGAGENT_PREFIX) :])
+    else:
+        candidates.append(os.path.join("data/tongagent", path))
+    for candidate in candidates:
+        if os.path.isfile(candidate) and os.path.getsize(candidate) > 0:
+            return candidate
+    return None
 
 
 def read_json(path: str | Path) -> Any:

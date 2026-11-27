@@ -1,5 +1,5 @@
-# ReGRPO: Reflection-Augmented Group Relative Policy Optimization
-# Copyright (c) 2026 Binjie Zhang @ Show Lab
+# ReGRPO: Reflection-Augmented Policy Optimization for Tool-Using Agents
+# Copyright (c) 2026 Binjie Zhang (Show Lab, National University of Singapore)
 # Licensed under the MIT License.
 # This code references MAT-Agent (https://mat-agent.github.io/).
 """Offline and future online environments for ReGRPO rollouts."""
@@ -268,7 +268,7 @@ class ToolEnvironment(Environment):
     The online path will run generated actions against MAT-compatible tools,
     normalize tool outputs into Observation, and use the same reward interface
     as OfflineReplayEnvironment. It is intentionally not implemented in this
-    offline dispatch.
+    offline training release.
     """
 
     def reset(self, state: Any) -> Observation:

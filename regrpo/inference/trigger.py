@@ -1,8 +1,8 @@
-# ReGRPO: Reflection-Augmented Group Relative Policy Optimization
-# Copyright (c) 2026 Binjie Zhang @ Show Lab
+# ReGRPO: Reflection-Augmented Policy Optimization for Tool-Using Agents
+# Copyright (c) 2026 Binjie Zhang (Show Lab, National University of Singapore)
 # Licensed under the MIT License.
 # This code references MAT-Agent (https://mat-agent.github.io/).
-"""Verifier-free inference trigger from PLAN section 6.1."""
+"""Verifier-free inference trigger."""
 
 from __future__ import annotations
 

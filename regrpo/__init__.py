@@ -1,5 +1,5 @@
-# ReGRPO: Reflection-Augmented Group Relative Policy Optimization
-# Copyright (c) 2026 Binjie Zhang @ Show Lab
+# ReGRPO: Reflection-Augmented Policy Optimization for Tool-Using Agents
+# Copyright (c) 2026 Binjie Zhang (Show Lab, National University of Singapore)
 # Licensed under the MIT License.
 # This code references MAT-Agent (https://mat-agent.github.io/).
 """ReGRPO reference package."""
@@ -11,7 +11,7 @@ import sys
 from pathlib import Path
 from types import ModuleType
 
-__version__ = "0.1.0"
+__version__ = "1.0.0"
 
 
 def try_import_mat() -> ModuleType | None:

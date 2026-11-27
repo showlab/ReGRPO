@@ -1,5 +1,5 @@
-# ReGRPO: Reflection-Augmented Group Relative Policy Optimization
-# Copyright (c) 2026 Binjie Zhang @ Show Lab
+# ReGRPO: Reflection-Augmented Policy Optimization for Tool-Using Agents
+# Copyright (c) 2026 Binjie Zhang (Show Lab, National University of Singapore)
 # Licensed under the MIT License.
 # This code references MAT-Agent (https://mat-agent.github.io/).
 """Build teacher-generated RoT data from MAT trajectories."""
@@ -54,6 +54,7 @@ def build_rot(config: dict[str, Any], limit: int | None = None) -> dict[str, int
     max_retries = int(config.get("max_retries", 3))
     concurrency = int(config.get("concurrency", 1))
     enable_non_commit = bool(config.get("enable_non_commit", False))
+    error_type_distribution = config.get("error_type_distribution")
     teacher_cfg = config.get("teacher") or {}
     teacher_model = teacher_cfg.get("model")
     env_path = teacher_cfg.get("env_path")
@@ -67,6 +68,7 @@ def build_rot(config: dict[str, Any], limit: int | None = None) -> dict[str, int
                 random.Random(seed + record_index),
                 samples_per_traj,
                 enable_non_commit=enable_non_commit,
+                distribution=error_type_distribution,
             )
         except Exception as exc:
             print(f"discard source={record.get('id')} reason=parse_or_plan_error:{exc}")

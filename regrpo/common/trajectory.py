@@ -1,5 +1,5 @@
-# ReGRPO: Reflection-Augmented Group Relative Policy Optimization
-# Copyright (c) 2026 Binjie Zhang @ Show Lab
+# ReGRPO: Reflection-Augmented Policy Optimization for Tool-Using Agents
+# Copyright (c) 2026 Binjie Zhang (Show Lab, National University of Singapore)
 # Licensed under the MIT License.
 # This code references MAT-Agent (https://mat-agent.github.io/).
 """Parse MAT trajectories into typed offline steps."""
@@ -11,7 +11,7 @@ import re
 from dataclasses import dataclass
 from typing import Any
 
-# Grounded in observed source call sites; later dispatches can extend it.
+# Known MAT-Agent tool names; extend when integrating additional tools.
 TOOL_REGISTRY: frozenset[str] = frozenset(
     {
         "ask_search_agent",

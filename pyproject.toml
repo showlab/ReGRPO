@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "regrpo"
+version = "1.0.0"
+description = "ReGRPO: Reflection-Augmented Policy Optimization for Tool-Using Agents"
+readme = "README.md"
+license = {file = "LICENSE"}
+requires-python = ">=3.10"
+authors = [
+    {name = "Binjie Zhang", email = "binjie97@u.nus.edu"},
+]
+dependencies = [
+    "torch>=2.2",
+    "transformers>=4.45",
+    "peft>=0.11",
+    "pyyaml>=6.0",
+    "openai>=1.30",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+]
+
+[project.urls]
+Homepage = "https://binjiezhang.github.io/ReGRPO/"
+Repository = "https://github.com/showlab/ReGRPO"
+Paper = "https://media.eventhosts.cc/Conferences/ECCV2026/pdfs/603.pdf"
+arXiv = "https://arxiv.org/abs/2606.31392"
+Dataset = "https://huggingface.co/datasets/Benjaminzzz/ReGRPO-RoT"
+
+[tool.setuptools.packages.find]
+include = ["regrpo*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

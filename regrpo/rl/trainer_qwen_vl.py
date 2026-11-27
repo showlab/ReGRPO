@@ -1,5 +1,5 @@
-# ReGRPO: Reflection-Augmented Group Relative Policy Optimization
-# Copyright (c) 2026 Binjie Zhang @ Show Lab
+# ReGRPO: Reflection-Augmented Policy Optimization for Tool-Using Agents
+# Copyright (c) 2026 Binjie Zhang (Show Lab, National University of Singapore)
 # Licensed under the MIT License.
 # This code references MAT-Agent (https://mat-agent.github.io/).
 """Qwen2-VL ReGRPO trainer for vision Stage-2.
@@ -20,7 +20,7 @@ import warnings
 from pathlib import Path
 from typing import Any
 
-from regrpo.common.io import read_json
+from regrpo.common.io import read_json, resolve_image_path
 from regrpo.common.schema import RotRecord
 
 
@@ -545,7 +545,7 @@ def _qwen_vl_image_message(
     min_pixels: int | None = DEFAULT_IMAGE_MIN_PIXELS,
     max_pixels: int | None = DEFAULT_IMAGE_MAX_PIXELS,
 ) -> dict:
-    item = {"type": "image", "image": path}
+    item = {"type": "image", "image": resolve_image_path(path) or path}
     if min_pixels is not None:
         item["min_pixels"] = int(min_pixels)
     if max_pixels is not None:
@@ -577,13 +577,19 @@ def _record_image_paths(record: RotRecord | dict) -> list[str]:
     meta = obj.get("rot_meta") or {}
     paths.extend(_image_paths_from_value(meta.get("image")))
     paths.extend(_image_paths_from_value(meta.get("images")))
-    seen = set()
-    unique = []
+    seen_raw = set()
+    unique_raw = []
     for path in paths:
-        if path and path not in seen:
-            seen.add(path)
-            unique.append(path)
-    return _usable_image_paths(unique)
+        if path and path not in seen_raw:
+            seen_raw.add(path)
+            unique_raw.append(path)
+    seen_resolved = set()
+    unique_resolved = []
+    for path in _usable_image_paths(unique_raw):
+        if path and path not in seen_resolved:
+            seen_resolved.add(path)
+            unique_resolved.append(path)
+    return unique_resolved
 
 
 def _image_paths_from_value(value: Any) -> list[str]:
@@ -614,13 +620,11 @@ def _record_image_paths_from_messages(messages: list[dict]) -> list[str]:
 
 
 def _usable_image_paths(paths: list[str]) -> list[str]:
-    return [path for path in paths if _is_usable_image_source(path)]
+    return [resolve_image_path(path) or path for path in paths if _is_usable_image_source(path)]
 
 
 def _is_usable_image_source(path: str) -> bool:
-    if path.startswith(("http://", "https://", "data:")):
-        return True
-    if os.path.exists(path):
+    if resolve_image_path(path) is not None:
         return True
     _note_missing_image(path)
     return False
@@ -633,7 +637,7 @@ def _note_missing_image(path: str) -> None:
         return
     _MISSING_IMAGE_WARNING_EMITTED = True
     warnings.warn(
-        "skipping missing local image files in Qwen-VL RL training; "
+        "skipping missing or empty local image files in Qwen-VL RL training; "
         f"first missing path: {path}",
         RuntimeWarning,
         stacklevel=3,

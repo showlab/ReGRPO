@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use ReGRPO or the RoT dataset in your research, please cite the ECCV 2026 paper."
+title: "ReGRPO: Reflection-Augmented Policy Optimization for Tool-Using Agents"
+type: software
+authors:
+  - family-names: Zhang
+    given-names: Binjie
+    affiliation: "Show Lab, National University of Singapore"
+    email: binjie97@u.nus.edu
+  - family-names: Shou
+    given-names: Mike Zheng
+    affiliation: "Show Lab, National University of Singapore"
+repository-code: "https://github.com/showlab/ReGRPO"
+url: "https://binjiezhang.github.io/ReGRPO/"
+license: MIT
+preferred-citation:
+  type: conference-paper
+  title: "ReGRPO: Reflection-Augmented Policy Optimization for Tool-Using Agents"
+  authors:
+    - family-names: Zhang
+      given-names: Binjie
+    - family-names: Shou
+      given-names: Mike Zheng
+  collection-title: "European Conference on Computer Vision (ECCV)"
+  year: 2026
+  url: "https://arxiv.org/abs/2606.31392"
